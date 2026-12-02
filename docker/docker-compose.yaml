@@ -1,0 +1,52 @@
+name: telescopium-test
+
+services:
+  postgres:
+    image: postgis/postgis:19-3.7@sha256:1ff6c313ac0264db5fe119a866c159a841093f5e15daa56fa8b64566f4bfb23c
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: ngb
+      POSTGRES_PASSWORD: ngb
+      POSTGRES_DB: ngb
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ngb -d ngb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  scorpio:
+    image: scorpiobroker/all-in-one-runner:java-6.0.1@sha256:9910355d97f4976dd40fff9526db324a62da18c24a43eb4d5b5b05041bcc475f
+    environment:
+      DBHOST: postgres
+      DBUSER: ngb
+      DBPASS: ngb
+      DBNAME: ngb
+      QUARKUS_HTTP_CORS_ENABLED: "true"
+      QUARKUS_HTTP_CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001,http://localhost:7362}
+      QUARKUS_HTTP_CORS_EXPOSED_HEADERS: Link,NGSILD-Results-Count
+    ports:
+      - "${SCORPIO_PORT:-9090}:9090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  telescopium:
+    profiles: ["app"]
+    build:
+      context: ..
+    image: telescopium:local
+    environment:
+      TELESCOPIUM_BROKER_URL: ${TELESCOPIUM_BROKER_URL:-}
+      TELESCOPIUM_BROKER_NAME: ${TELESCOPIUM_BROKER_NAME:-Local Scorpio}
+    ports:
+      - "${TELESCOPIUM_PORT:-7362}:7362"
+    depends_on:
+      - scorpio
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
