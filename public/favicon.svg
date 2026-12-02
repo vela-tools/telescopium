@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Telescopium</title>
+  <rect width="64" height="64" rx="14" fill="#2563EB"/>
+  <path d="M14 46 L27 36 L39 30 L50 16 M39 30 L46 44" stroke="#C7D7FE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill="#FFFFFF">
+    <circle cx="39" cy="30" r="6.5"/>
+    <circle cx="27" cy="36" r="3.8"/>
+    <circle cx="14" cy="46" r="3.4"/>
+    <circle cx="50" cy="16" r="3.6"/>
+    <circle cx="46" cy="44" r="3.4"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.vela-thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--vela-color-border) transparent;
+}
+
+.vela-thin-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.vela-thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.vela-thin-scroll::-webkit-scrollbar-thumb {
+    background: var(--vela-color-border);
+    border-radius: 10px;
+}
+
+.vela-thin-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--vela-color-text4);
+}
