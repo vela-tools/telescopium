@@ -154,3 +154,14 @@ jobs:
             while read -r tag; do
               gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false
             done
+
+  docs:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Publish the documentation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yaml --repo "$GITHUB_REPOSITORY" --ref main -f ref=main
