@@ -2,7 +2,7 @@ name: telescopium-test
 
 services:
   postgres:
-    image: postgis/postgis:19-3.7@sha256:1ff6c313ac0264db5fe119a866c159a841093f5e15daa56fa8b64566f4bfb23c
+    image: postgis/postgis:19-3.7@sha256:094e684e5fb28521c4a476bb8507653ecfc03bcea54a696cd0d827f4cc08065a
     platform: linux/amd64
     environment:
       POSTGRES_USER: ngb
