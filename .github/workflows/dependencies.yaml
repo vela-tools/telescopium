@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
 
       - if: matrix.policy == 'advisories'
-        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        uses: google/osv-scanner-action/osv-scanner-action@v2.8.0
         with:
           scan-args: |-
             --config=osv-scanner.toml
@@ -38,7 +38,7 @@ jobs:
 
       # Disabling the advisory matcher keeps this job to licences, so an advisory never fails it.
       - if: matrix.policy == 'licenses'
-        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        uses: google/osv-scanner-action/osv-scanner-action@v2.8.0
         with:
           scan-args: |-
             --config=osv-scanner.toml
