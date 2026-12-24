@@ -1,4 +1,4 @@
-FROM node:26.13.1-trixie-slim@sha256:615a27817f7b9508f0de73eb1cc8fc8894ab122bee56c1a7a568b72cd1032067 AS builder
+FROM node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS builder
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ FROM scratch AS app-dist
 
 COPY --from=builder /app/dist /
 
-FROM nginx/nginx-unprivileged:1.31.10-alpine-slim@sha256:f4afc48254dc77ea692ec6979d220e5b1176331c636a4d51c502ffdded6789bd AS runtime
+FROM nginx/nginx-unprivileged:1.31.11-alpine-slim@sha256:41186d0f4620ce732fbd36d2119ddc33df5b8e608cebbda849bf46ffbbfa2eaa AS runtime
 
 COPY --from=app-dist / /usr/share/nginx/html
 COPY LICENSE.md NOTICE.md /usr/share/nginx/html/licenses/
